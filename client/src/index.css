@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --petverse-lavender: #E6E6FA;
+  --petverse-violet: #7554c8;
+  --petverse-ink: #332b50;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    color: var(--petverse-ink);
+    background: linear-gradient(135deg, #E6E6FA 0%, #f4edff 38%, #eaf5ff 72%, #fff1f7 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Floating Hero Animation (preserved from style.css) */
+@keyframes floatHero {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+.animate-float-hero {
+  animation: floatHero 4.5s ease-in-out infinite;
+}
+
+/* Sky Background & Animated Clouds */
+.sky-background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.cloud {
+  position: absolute;
+  width: 190px;
+  height: 66px;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 100px;
+  filter: blur(2px);
+  box-shadow: 0 12px 35px rgba(130, 95, 200, 0.08);
+  animation: cloudMove 34s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 92px;
+  height: 92px;
+  top: -42px;
+  left: 26px;
+}
+
+.cloud::after {
+  width: 72px;
+  height: 72px;
+  top: -26px;
+  right: 26px;
+}
+
+.cloud1 {
+  top: 14%;
+  left: -220px;
+}
+
+.cloud2 {
+  top: 48%;
+  left: -260px;
+  animation-delay: -13s;
+  transform: scale(1.15);
+}
+
+.cloud3 {
+  top: 78%;
+  left: -230px;
+  animation-delay: -22s;
+  transform: scale(0.9);
+}
+
+.cloud4 {
+  top: 30%;
+  left: -240px;
+  animation-delay: -6s;
+  opacity: 0.7;
+  transform: scale(0.8);
+}
+
+@keyframes cloudMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100vw + 340px));
+  }
+}
+
+/* Glassmorphism Helpers */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 4px 30px rgba(80, 60, 120, 0.07);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 10px 35px rgba(95, 70, 150, 0.09);
+}
+
+/* Custom Leaflet popup styling */
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(80, 50, 130, 0.18);
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+
+.petverse-pin {
+  background: transparent;
+  border: none;
+}
+
+/* Custom subtle lavender scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4edff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbb4f2;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9f7ae2;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
