@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: petverse-app
+    runtime: node
+    plan: free
+    buildCommand: npm install --prefix server && npm install --include=dev --prefix client && npm run build --prefix client
+    startCommand: npm start --prefix server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_CLIENT
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: lax
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL
+        value: http://localhost:5173
+      - key: GEMINI_API_KEY
+        sync: false

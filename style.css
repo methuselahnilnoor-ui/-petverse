@@ -1,0 +1,751 @@
+
+/* =================================
+   PETVERSE - MAIN STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #f4edff,
+        #eaf5ff,
+        #fff1f7
+    );
+    color: #332b50;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION BAR */
+
+.navbar {
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 25px rgba(80, 60, 120, 0.06);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #7652bd;
+    text-decoration: none;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 35px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #514568;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #a16ce0;
+}
+
+.add-btn {
+    border: none;
+    background: linear-gradient(135deg, #a77bea, #7554c8);
+    color: white;
+    padding: 12px 23px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(125, 83, 190, 0.25);
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(125, 83, 190, 0.35);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 590px;
+    padding: 75px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 550px;
+    z-index: 2;
+}
+
+.tagline {
+    display: inline-block;
+    background: #eee3ff;
+    color: #8055bd;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5vw, 66px);
+    line-height: 1.12;
+    color: #30254d;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    display: block;
+    color: #9b6de0;
+}
+
+.hero-content p {
+    color: #777087;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.explore-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(135deg, #ae83eb, #7653c7);
+    padding: 16px 28px;
+    border-radius: 35px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(125, 83, 190, 0.25);
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    transform: translateY(-4px);
+}
+
+.hero-image {
+    width: 390px;
+    height: 390px;
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 48% 52% 45% 55%;
+    border: 12px solid rgba(255,255,255,0.8);
+    box-shadow: 0 20px 55px rgba(90, 70, 130, 0.18);
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+/* PET SECTION */
+
+.pets-section {
+    padding: 90px 8%;
+    background: rgba(255,255,255,0.55);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading span,
+.about-section > span {
+    color: #9a6cda;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    margin: 12px 0;
+    color: #392c59;
+}
+
+.section-heading p {
+    color: #827992;
+}
+
+/* SEARCH BAR */
+
+#searchInput {
+    display: block;
+    width: min(100%, 550px);
+    margin: 0 auto 25px;
+    padding: 17px 22px;
+    border: 2px solid #eadfff;
+    outline: none;
+    border-radius: 35px;
+    background: white;
+    font-size: 15px;
+    box-shadow: 0 5px 20px rgba(80, 60, 120, 0.05);
+}
+
+#searchInput:focus {
+    border-color: #a47add;
+}
+
+/* FILTER BUTTONS */
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    border: 1px solid #e5d7fa;
+    background: white;
+    color: #6e5c87;
+    padding: 11px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #8f68d2;
+    color: white;
+    border-color: #8f68d2;
+}
+
+/* PET CARD CONTAINER */
+
+.pet-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* PET CARD */
+
+.pet-card {
+    background: white;
+    border-radius: 22px;
+    padding: 15px;
+    box-shadow: 0 8px 30px rgba(80, 60, 120, 0.09);
+    transition: 0.35s;
+    animation: appear 0.6s ease;
+}
+
+.pet-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 18px 40px rgba(110, 75, 160, 0.17);
+}
+
+.pet-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.pet-info {
+    padding: 16px 5px 8px;
+}
+
+.pet-info h3 {
+    font-size: 21px;
+    color: #392c59;
+    margin-bottom: 7px;
+}
+
+.pet-info p {
+    color: #8a8198;
+    margin-bottom: 12px;
+}
+
+.pet-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.like-btn,
+.adopt-btn,
+.details-btn {
+    border: none;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.like-btn {
+    background: #fff0f4;
+    color: #e76b91;
+}
+
+.adopt-btn {
+    background: #8f68d2;
+    color: white;
+}
+
+.details-btn {
+    background: #eee7fa;
+    color: #7554a9;
+}
+
+.like-btn:hover,
+.adopt-btn:hover,
+.details-btn:hover {
+    transform: scale(1.05);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ABOUT SECTION */
+
+.about-section {
+    padding: 90px 12%;
+    text-align: center;
+}
+
+.about-section h2 {
+    font-size: 36px;
+    margin: 15px 0;
+    color: #392c59;
+}
+
+.about-section p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.9;
+    color: #777087;
+    font-size: 16px;
+}
+
+/* ADD PET POPUP */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(35, 25, 55, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    padding: 20px;
+}
+
+.modal-content {
+    position: relative;
+    background: white;
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.modal-content h2 {
+    color: #7554bd;
+    margin-bottom: 12px;
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.modal-content input,
+.modal-content select {
+    padding: 14px;
+    border: 1px solid #e5d9f4;
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+}
+
+.submit-btn {
+    background: #8963cc;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    border: none;
+    background: none;
+    font-size: 30px;
+    color: #8b7a9d;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+    background: #35264f;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 2;
+}
+
+footer h2 {
+    color: #d7baff;
+}
+
+/* CLOUD BACKGROUND */
+
+.sky-background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.cloud {
+    position: absolute;
+    width: 180px;
+    height: 65px;
+    background: rgba(255,255,255,0.55);
+    border-radius: 100px;
+    filter: blur(2px);
+    animation: cloudMove 30s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 90px;
+    height: 90px;
+    top: -40px;
+    left: 25px;
+}
+
+.cloud::after {
+    width: 70px;
+    height: 70px;
+    top: -25px;
+    right: 25px;
+}
+
+.cloud1 {
+    top: 20%;
+    left: -200px;
+}
+
+.cloud2 {
+    top: 55%;
+    left: -250px;
+    animation-delay: -12s;
+}
+
+.cloud3 {
+    top: 80%;
+    left: -220px;
+    animation-delay: -20s;
+}
+
+@keyframes cloudMove {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(130vw);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .hero {
+        padding: 65px 6%;
+    }
+
+    .hero-image {
+        width: 300px;
+        height: 300px;
+    }
+
+    .pet-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image {
+        width: 260px;
+        height: 260px;
+    }
+
+    .pet-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2,
+    .about-section h2 {
+        font-size: 29px;
+    }
+
+    .pets-section {
+        padding: 65px 6%;
+    }
+}
+ 
+
+/* =================================
+   PETVERSE LOGIN & REGISTER DESIGN
+================================= */
+
+/* Navigation buttons */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.login-btn {
+    padding: 12px 24px;
+    border: 2px solid #9565d8;
+    border-radius: 30px;
+    background: transparent;
+    color: #8051c7;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #9565d8;
+    color: white;
+}
+
+
+/* Login and Register popup */
+
+#loginModal,
+#registerModal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(35, 25, 60, 0.65);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+
+/* Popup box */
+
+#loginModal .modal-content,
+#registerModal .modal-content {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 22px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    animation: popupAppear 0.3s ease;
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Popup heading */
+
+#loginModal h2,
+#registerModal h2 {
+    color: #8051c7;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+#loginModal p,
+#registerModal p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+
+/* Input fields */
+
+#loginModal input,
+#registerModal input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#loginModal input:focus,
+#registerModal input:focus {
+    border-color: #9565d8;
+    box-shadow: 0 0 8px rgba(149, 101, 216, 0.2);
+}
+
+
+/* Submit button */
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #a879e8, #8051c7);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(128, 81, 199, 0.3);
+}
+
+
+/* Close button */
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #777;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: #8051c7;
+}
+
+
+/* Popup links */
+
+#loginModal a,
+#registerModal a {
+    color: #8051c7;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+
+    .nav-actions {
+        gap: 5px;
+    }
+
+    .nav-actions button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    #loginModal .modal-content,
+    #registerModal .modal-content {
+        padding: 25px;
+    }
+
+}
