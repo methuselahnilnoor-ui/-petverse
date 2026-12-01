@@ -1,14 +1,22 @@
 {
-  "name": "petverse",
+  "name": "petverse-server",
   "version": "1.0.0",
-  "private": true,
-  "description": "PetVerse — Anti-Gravity Pet Adoption, Health Passport, Lost & Found Map, Admin Analytics & AI Matcher",
+  "description": "Backend API for PetVerse - Anti-Gravity Pet World",
+  "main": "src/index.js",
+  "type": "module",
   "scripts": {
-    "install:all": "npm install --prefix server && npm install --prefix client",
-    "dev:server": "npm run dev --prefix server",
-    "dev:client": "npm run dev --prefix client",
-    "build": "npm run build --prefix client",
-    "start": "npm start --prefix server",
-    "make-admin": "npm run make-admin --prefix server --"
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "make-admin": "node src/scripts/makeAdmin.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.13.1",
+    "multer": "^2.5.0"
   }
 }
