@@ -2,12 +2,12 @@
   "name": "petverse-server",
   "version": "1.0.0",
   "description": "Backend API for PetVerse - Anti-Gravity Pet World",
-  "main": "src/index.js",
+  "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "node --watch src/index.js",
-    "make-admin": "node src/scripts/makeAdmin.js"
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "make-admin": "node scripts/makeAdmin.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
