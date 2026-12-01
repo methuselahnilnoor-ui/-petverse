@@ -1,11 +1,10 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import cookieParser from 'cookie-parser';
-import cors from 'cors';
 import dotenv from 'dotenv';
 import express from 'express';
 import mongoose from 'mongoose';
+import path from 'path';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+import { fileURLToPath } from 'url';
 import { connectDB } from './config/db.js';
 import adminRoutes from './routes/adminRoutes.js';
 import adoptionRoutes from './routes/adoptionRoutes.js';
@@ -25,32 +24,16 @@ dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const ALLOWED_ORIGINS = Array.from(
-  new Set([
-    ...(process.env.CLIENT_URL || 'http://localhost:5173')
-      .split(',')
-      .map((o) => o.trim())
-      .filter(Boolean),
-    ...(process.env.RENDER_EXTERNAL_URL ? [process.env.RENDER_EXTERNAL_URL.trim()] : []),
-    `http://localhost:${PORT}`,
-    `http://127.0.0.1:${PORT}`,
-  ])
-);
 
 app.set('trust proxy', 1);
 
 app.use(
   cors({
-    origin(origin, callback) {
-      if (!origin || ALLOWED_ORIGINS.includes(origin)) {
-        callback(null, true);
-        return;
-      }
-      callback(new Error(`Origin not allowed by CORS: ${origin}`));
-    },
+    origin: true,
     credentials: true,
   })
 );
+
 app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 app.use('/uploads', express.static(UPLOADS_DIR));
@@ -62,9 +45,6 @@ const DB_STATES = {
   3: 'disconnecting',
 };
 
-/**
- * Health check endpoint reporting live Express and MongoDB status.
- */
 app.get('/api/health', (_req, res) => {
   const readyState = mongoose.connection.readyState;
   res.json({
@@ -76,31 +56,26 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
-app.use('/api/auth', authRoutes);
-app.use('/api/pets', petRoutes);
-app.use('/api/users', userRoutes);
-app.use('/api/adoptions', adoptionRoutes);
-app.use('/api/lost-found', lostFoundRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/adoptions', adoptionRoutes);
 app.use('/api/ai', aiRoutes);
-app.use('/api/upload', uploadRoutes);
+app.use('/api/auth', authRoutes);
 app.use('/api/community', communityRoutes);
+app.use('/api/lost-found', lostFoundRoutes);
+app.use('/api/pets', petRoutes);
+app.use('/api/uploads', uploadRoutes);
+app.use('/api/users', userRoutes);
 app.use('/api/vets', vetRoutes);
 
-const CLIENT_DIST_DIR = path.resolve(__dirname, '../../client/dist');
-const shouldServeClient =
-  (process.env.NODE_ENV === 'production' || process.env.SERVE_CLIENT === 'true') &&
-  fs.existsSync(CLIENT_DIST_DIR);
+const CLIENT_DIST_DIR = path.join(__dirname, './client/dist');
 
-if (shouldServeClient) {
-  app.use(express.static(CLIENT_DIST_DIR));
-  app.get('*', (req, res, next) => {
-    if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
-      return next();
-    }
-    return res.sendFile(path.join(CLIENT_DIST_DIR, 'index.html'));
-  });
-}
+app.use(express.static(CLIENT_DIST_DIR));
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+    return next();
+  }
+  return res.sendFile(path.join(CLIENT_DIST_DIR, 'index.html'));
+});
 
 app.use((req, res) => {
   res.status(404).json({ message: `Route not found: ${req.method} ${req.originalUrl}` });
@@ -125,7 +100,6 @@ async function startServer() {
     });
   } catch (error) {
     console.error('Failed to start PetVerse server:', error.message);
-    process.exit(1);
   }
 }
 
